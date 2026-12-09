@@ -10,6 +10,11 @@ Optional:
     - regenerate_key_automatically
     - regeneration_period
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     regenerate_key_automatically = optional(bool)
     regeneration_period          = optional(string)
     tags                         = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
