@@ -46,7 +46,15 @@ EOT
         contains(["key1", "key2"], v.storage_account_key)
       )
     ])
-    error_message = "must be one of: key1, key2"
+    error_message = "must be one of: \"key1\", \"key2\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_managed_storage_accounts : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.storage_account_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -56,6 +64,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
